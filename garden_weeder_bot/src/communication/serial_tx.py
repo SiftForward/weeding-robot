@@ -54,6 +54,12 @@ class SerialTransmitter:
     # Internal helpers
     # ------------------------------------------------------------------
 
+    def readline(self) -> str:
+        """Read one newline-terminated response from the Arduino. Returns '' on timeout."""
+        if self._ser is None or not self._ser.is_open:
+            raise RuntimeError("Serial port is not open — call connect() first.")
+        return self._ser.readline().decode('utf-8', errors='ignore').strip()
+
     def _write(self, packet: str) -> None:
         if self._ser is None or not self._ser.is_open:
             raise RuntimeError("Serial port is not open — call connect() first.")

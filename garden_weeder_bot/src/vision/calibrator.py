@@ -3,7 +3,7 @@ import numpy as np
 from typing import Tuple
 
 
-class PixelCalibrator:
+class VisionCoordinateCalibrator:
     """
     Maps pixel coordinates to physical centimeter coordinates using a
     homography derived from known checkerboard corner positions.
@@ -63,3 +63,7 @@ class PixelCalibrator:
         result = cv2.perspectiveTransform(pt, self._homography)
         x_cm, y_cm = float(result[0, 0, 0]), float(result[0, 0, 1])
         return round(x_cm, 3), round(y_cm, 3)
+
+
+# Backward-compatible alias
+PixelCalibrator = VisionCoordinateCalibrator

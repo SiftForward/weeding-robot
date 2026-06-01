@@ -31,6 +31,9 @@ void setup() {
   // Zero System Positions
   baseServo.write(90);
   elbowServo.write(90);
+
+  // Signal Pi that firmware is ready for commands
+  Serial.println("READY");
 }
 
 void loop() {
@@ -39,11 +42,24 @@ void loop() {
     commandLine.trim();
 
     if (commandLine.startsWith("ARM:")) {
-      int commaIndex = commandLine.indexOf(',');
-      float targetTheta1 = commandLine.substring(4, commaIndex).toFloat();
-      float targetTheta2 = commandLine.substring(commaIndex + 1).toFloat();
-
+      int commaIdx = commandLine.indexOf(',');
+      float targetTheta1 = commandLine.substring(4, commaIdx).toFloat();
+      float targetTheta2 = commandLine.substring(commaIdx + 1).toFloat();
       executeTargetSequence(targetTheta1, targetTheta2);
+
+    } else if (commandLine.startsWith("DRIVE:")) {
+      int commaIdx = commandLine.indexOf(',');
+      int leftPWM  = commandLine.substring(6, commaIdx).toInt();
+      int rightPWM = commandLine.substring(commaIdx + 1).toInt();
+      analogWrite(pinLeftPWM,  constrain(leftPWM,  0, 255));
+      analogWrite(pinRightPWM, constrain(rightPWM, 0, 255));
+
+    } else if (commandLine == "PING") {
+      Serial.println("READY");
+
+    } else if (commandLine.startsWith("PUMP:")) {
+      String state = commandLine.substring(5);
+      digitalWrite(pinPump, state == "ON" ? HIGH : LOW);
     }
   }
 }
@@ -65,7 +81,10 @@ void executeTargetSequence(float t1, float t2) {
   digitalWrite(pinPump, LOW);
   delay(1000); // Fluid dissipation cool-down
 
-  // 4. Return Arm to Home and Resume Patrol Trace
+  // 4. Return Arm to Home
   baseServo.write(90);
   elbowServo.write(90);
+
+  // 5. Notify Pi that the sequence is complete and arm is retracting
+  Serial.println("RETRACTING");
 }
