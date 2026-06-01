@@ -1,0 +1,17 @@
+# Normalize all text files to LF (target runtime is Linux/Raspberry Pi)
+* text=auto eol=lf
+
+# Explicitly text
+*.py    text eol=lf
+*.ino   text eol=lf
+*.md    text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+*.txt   text eol=lf
+*.json  text eol=lf
+
+# Binary — never touch line endings
+*.png   binary
+*.jpg   binary
+*.pt    binary
+*.hef   binary
