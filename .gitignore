@@ -9,3 +9,7 @@ build/
 Thumbs.db
 runs/           # YOLO training output
 *.pt            # model weights (too large for git)
+
+# Captured training images — tracked via .gitkeep, not contents
+dataset/raw_images/**
+!dataset/raw_images/.gitkeep
