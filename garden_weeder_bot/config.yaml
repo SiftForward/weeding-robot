@@ -1,0 +1,23 @@
+robot:
+  arm:
+    l1_cm: 20.0       # upper-arm link length
+    l2_cm: 15.0       # forearm link length
+  camera:
+    device_index: 0
+    width: 640
+    height: 480
+    px_to_cm: 0.12    # 1 pixel = 0.12 cm
+    offset_x_cm: 5.0  # camera X offset from arm base
+
+serial:
+  port: /dev/ttyUSB0
+  baud: 115200
+  timeout: 1
+
+pump:
+  pulse_ms: 250       # on-time per spray event (~1.67 mL)
+  cooldown_ms: 1000
+
+model:
+  weights: yolov8n.pt
+  confidence: 0.5
